@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Clínica Tinaishe & Chironda </title>
+
+    <style>
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body{
+            background-color:#f4f4f4;
+            color:#333;
+        }
+
+        header{
+            background-color:#0077b6;
+            color:white;
+            padding:20px;
+            text-align:center;
+        }
+
+        nav{
+            background-color:#023e8a;
+            padding:10px;
+            text-align:center;
+        }
+
+        nav a{
+            color:white;
+            text-decoration:none;
+            margin:0 15px;
+            font-weight:bold;
+        }
+
+        .banner{
+            background:#90e0ef;
+            text-align:center;
+            padding:60px 20px;
+        }
+
+        .banner h1{
+            margin-bottom:15px;
+        }
+
+        .container{
+            width:80%;
+            margin:auto;
+            padding:30px 0;
+        }
+
+        .servicos{
+            display:flex;
+            justify-content:space-between;
+            flex-wrap:wrap;
+        }
+
+        .card{
+            background:white;
+            width:30%;
+            min-width:250px;
+            margin:10px;
+            padding:20px;
+            border-radius:10px;
+            box-shadow:0 2px 5px rgba(0,0,0,0.2);
+        }
+
+        .card h3{
+            color:#0077b6;
+            margin-bottom:10px;
+        }
+
+        .contacto{
+            background:white;
+            padding:20px;
+            border-radius:10px;
+            margin-top:20px;
+        }
+
+        footer{
+            background:#023e8a;
+            color:white;
+            text-align:center;
+            padding:15px;
+            margin-top:20px;
+        }
+
+        @media(max-width:768px){
+            .servicos{
+                flex-direction:column;
+            }
+
+            .card{
+                width:100%;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>Clínica Saúde & Vida</h1>
+    <p>Cuidando da sua saúde com excelência</p>
+</header>
+
+<nav>
+    <a href="#inicio">Início</a>
+    <a href="#sobre">Sobre</a>
+    <a href="#servicos">Serviços</a>
+    <a href="#contactos">Contactos</a>
+</nav>
+
+<section class="banner" id="inicio">
+    <h1>Bem-vindo à Clínica Tinaishe & Chironda</h1>
+    <p>Atendimento médico de qualidade para si e sua família.</p>
+</section>
+
+<section class="container" id="sobre">
+    <h2>Sobre Nós</h2>
+    <br>
+    <p>
+        A Clínica Tinaishe & Chironda oferece serviços médicos especializados,
+        consultas gerais, exames laboratoriais e atendimento de urgência,
+        com profissionais altamente qualificados.
+    </p>
+</section>
+
+<section class="container" id="servicos">
+    <h2>Nossos Serviços</h2>
+    <br>
+
+    <div class="servicos">
+        <div class="card">
+            <h3>Consultas Gerais</h3>
+            <p>Atendimento médico para adultos e crianças.</p>
+        </div>
+
+        <div class="card">
+            <h3>Exames Laboratoriais</h3>
+            <p>Realização de exames clínicos com resultados rápidos.</p>
+        </div>
+
+        <div class="card">
+            <h3>Especialidades</h3>
+            <p>Cardiologia, Pediatria, Ginecologia e muito mais.</p>
+        </div>
+    </div>
+</section>
+
+<section class="container" id="contactos">
+    <div class="contacto">
+        <h2>Contactos</h2>
+        <br>
+        <p><strong>Telefone:</strong> +258 87 000 28 58</p>
+        <p><strong>Email:</strong> contacto@clinica.co.mz</p>
+        <p><strong>Endereço:</strong> Avenida Eduardo Mondlane, Maputo, Moçambique</p>
+        <p><strong>Horário:</strong> Segunda a Sexta, 08:00 às 18:00</p>
+    </div>
+</section>
+
+<footer>
+    <p>&copy; 2026 Clínica Tinaishe & Chironda. Todos os direitos reservados.</p>
+</footer>
+
+</body>
+</html>

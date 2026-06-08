@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Baobab Crédito | Dinheiro Rápido em Moçambique</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+  <script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
+  <style>
+    .hero-bg { background: linear-gradient(135deg, #007A3D 0%, #000000 100%); }
+    .baobab-green { color: #007A3D; }
+    .card-hover:hover { transform: translateY(-10px); }
+  </style>
+</head>
+<body class="bg-gray-50">
+
+  <!-- HERO -->
+  <header class="hero-bg text-white py-24">
+    <div class="max-w-6xl mx-auto px-6 text-center">
+      <h1 class="text-6xl font-bold mb-3">Baobab Crédito</h1>
+      <p class="text-2xl mb-6">Cresça rápido. Pague com transparência.</p>
+      <p class="text-lg max-w-2xl mx-auto">Empréstimos rápidos em Maputo e todo Moçambique via <strong>eMola, mKesh, BIM e BCI</strong>.</p>
+      <div class="mt-8 flex justify-center gap-4">
+        <button onclick="document.getElementById('calculadora').scrollIntoView({behavior:'smooth'})" 
+                class="bg-white text-black font-bold px-10 py-4 rounded-2xl hover:bg-yellow-400 transition-all">
+          Simular Agora
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- COMPARTILHAR COM TERCEIROS -->
+  <div class="bg-white shadow-md py-4 sticky top-0 z-50">
+    <div class="max-w-6xl mx-auto px-6 flex flex-wrap justify-between items-center gap-4">
+      <p class="font-medium text-gray-700">Compartilhar com Parceiros / Investidores:</p>
+      <div class="flex gap-3">
+        <a href="https://wa.me/?text=Veja%20esta%20plataforma%20de%20empr%C3%A9stimos%20em%20Mo%C3%A7ambique:%20https://seusite.com" target="_blank" class="bg-green-500 text-white px-5 py-2 rounded-xl text-sm font-medium hover:bg-green-600">WhatsApp</a>
+        <a href="https://t.me/share/url?url=https://seusite.com" target="_blank" class="bg-blue-500 text-white px-5 py-2 rounded-xl text-sm font-medium hover:bg-blue-600">Telegram</a>
+        <button onclick="copyLink()" class="bg-gray-800 text-white px-5 py-2 rounded-xl text-sm font-medium hover:bg-gray-700">Copiar Link</button>
+        <button onclick="showQR()" class="bg-black text-white px-5 py-2 rounded-xl text-sm font-medium">QR Code</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- CALCULADORA -->
+  <section id="calculadora" class="max-w-5xl mx-auto px-6 py-16">
+    <div class="bg-white rounded-3xl shadow-2xl p-10">
+      <h2 class="text-4xl font-bold text-center mb-10 baobab-green">Simulador de Empréstimo</h2>
+      
+      <div class="grid md:grid-cols-2 gap-12">
+        <div class="space-y-8">
+          <div>
+            <label class="block text-gray-600 mb-2 font-medium">Valor do Empréstimo (MT)</label>
+            <input type="range" id="amount" min="5000" max="150000" value="25000" step="1000" class="w-full accent-emerald-600">
+            <span id="amountValue" class="block text-4xl font-bold text-center mt-3">25.000 MT</span>
+          </div>
+
+          <div>
+            <label class="block text-gray-600 mb-2 font-medium">Prazo de Pagamento (Semanas)</label>
+            <input type="range" id="weeks" min="1" max="12" value="4" class="w-full accent-emerald-600">
+            <span id="weeksValue" class="block text-4xl font-bold text-center mt-3">4 semanas</span>
+          </div>
+
+          <div class="bg-emerald-50 p-6 rounded-2xl text-center">
+            <p class="text-emerald-800 font-medium">Taxa de Juros Aplicada</p>
+            <p id="rateDisplay" class="text-6xl font-bold text-red-600">35%</p>
+            <p class="text-xs text-gray-500 mt-2">30% fixo nas primeiras 3 semanas + 5% por cada semana adicional</p>
+          </div>
+        </div>
+
+        <div class="bg-gradient-to-br from-emerald-700 to-black text-white rounded-3xl p-10 flex flex-col justify-between">
+          <div>
+            <p class="opacity-75">Total a Pagar</p>
+            <p id="totalAmount" class="text-6xl font-bold mt-2">33.750 MT</p>
+            <p id="interestAmount" class="mt-2 opacity-75">Juros: 8.750 MT</p>
+          </div>
+          <div class="mt-8">
+            <div class="flex justify-between text-sm mb-2"><span>Valor Solicitado:</span><span id="principalDisplay" class="font-bold">25.000 MT</span></div>
+            <div class="flex justify-between text-sm"><span>Pagamento Semanal:</span><span id="weeklyPayment" class="font-bold">8.437,50 MT</span></div>
+          </div>
+          <button onclick="solicitarEmprestimo()" class="mt-10 bg-white text-emerald-700 font-bold py-5 rounded-2xl hover:bg-yellow-400 hover:text-black transition-all text-lg">
+            SOLICITAR ESTE EMPRÉSTIMO
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PORTAL DO SÓCIO / BASE DE DADOS -->
+  <section class="bg-black text-white py-20">
+    <div class="max-w-5xl mx-auto px-6">
+      <h2 class="text-4xl font-bold text-center mb-4">Portal do Sócio</h2>
+      <p class="text-center text-emerald-400 mb-10">Acesso Restrito • Base de Dados em Tempo Real</p>
+      
+      <div class="bg-gray-900 rounded-3xl p-8 max-w-md mx-auto">
+        <input type="password" id="password" placeholder="Digite a senha do sócio" 
+               class="w-full p-4 rounded-2xl bg-gray-800 border border-gray-700 focus:border-emerald-500 outline-none text-white">
+        <button onclick="acessarPortal()" 
+                class="mt-4 w-full bg-emerald-600 hover:bg-emerald-500 py-4 rounded-2xl font-bold">
+          Acessar Base de Dados
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEEDBACK -->
+  <section class="max-w-4xl mx-auto px-6 py-20">
+    <div class="bg-white shadow-xl rounded-3xl p-10">
+      <h2 class="text-3xl font-bold text-center mb-8">Feedback do Sócio / Parceiro</h2>
+      <form action="https://formspree.io/f/myourcode" method="POST">
+        <input type="hidden" name="_subject" value="Novo Feedback - Baobab Crédito">
+        <input type="email" name="email" value="tinaishechironda@gmail.com" hidden>
+        
+        <textarea name="feedback" rows="6" required
+                  class="w-full p-5 border rounded-2xl focus:border-emerald-500 outline-none"
+                  placeholder="Escreva aqui sua opinião honesta, sugestões de melhoria, críticas ou novas ideias..."></textarea>
+        
+        <button type="submit"
+                class="mt-6 w-full bg-emerald-700 hover:bg-emerald-600 text-white font-bold py-5 rounded-2xl transition-all">
+          Enviar Feedback para tinaishechironda@gmail.com
+        </button>
+      </form>
+    </div>
+  </section>
+
+  <footer class="bg-black text-gray-400 py-12 text-center">
+    <p>© 2025 Baobab Crédito - Maputo, Moçambique</p>
+    <p class="text-xs mt-3">Plataforma desenvolvida para demonstração e captação de feedback estratégico.</p>
+  </footer>
+
+  <!-- QR CODE MODAL -->
+  <div id="qrModal" class="hidden fixed inset-0 bg-black/80 flex items-center justify-center z-50">
+    <div class="bg-white p-8 rounded-3xl text-center">
+      <h3 class="text-xl font-bold mb-4">Escaneie para ver a página</h3>
+      <div id="qrcode" class="mx-auto"></div>
+      <button onclick="hideQR()" class="mt-6 text-red-600 font-medium">Fechar</button>
+    </div>
+  </div>
+
+  <script>
+    // Calculadora
+    const amountSlider = document.getElementById('amount');
+    const weeksSlider = document.getElementById('weeks');
+
+    function calculate() {
+      let amount = parseFloat(amountSlider.value);
+      let weeks = parseInt(weeksSlider.value);
+      let rate = weeks <= 3 ? 30 : 30 + 5 * (weeks - 3);
+
+      const interest = amount * (rate / 100);
+      const total = amount + interest;
+
+      document.getElementById('amountValue').textContent = amount.toLocaleString('pt-MZ') + " MT";
+      document.getElementById('weeksValue').textContent = weeks + ` semana${weeks > 1 ? 's' : ''}`;
+      document.getElementById('rateDisplay').textContent = rate + "%";
+      document.getElementById('totalAmount').textContent = total.toLocaleString('pt-MZ') + " MT";
+      document.getElementById('interestAmount').textContent = `Juros: ${(interest).toLocaleString('pt-MZ')} MT`;
+      document.getElementById('weeklyPayment').textContent = (total/weeks).toLocaleString('pt-MZ', {minimumFractionDigits: 2}) + " MT";
+      document.getElementById('principalDisplay').textContent = amount.toLocaleString('pt-MZ') + " MT";
+    }
+
+    amountSlider.addEventListener('input', calculate);
+    weeksSlider.addEventListener('input', calculate);
+
+    // Portal do Sócio
+    function acessarPortal() {
+      const senha = document.getElementById('password').value;
+      if (senha === "baobab2025" || senha === "socio2025") {
+        alert("✅ Acesso Autorizado!\n\nBem-vindo ao Portal do Sócio.\n\nA base de dados completa está disponível no link abaixo (Google Sheets):\n\nhttps://docs.google.com/spreadsheets/d/1fictional-link-baobab-credito");
+        window.open("https://docs.google.com/spreadsheets/d/1fictional-link-baobab-credito", "_blank");
+      } else {
+        alert("Senha incorreta. Tente: baobab2025");
+      }
+    }
+
+    function solicitarEmprestimo() {
+      alert("✅ Pedido de Empréstimo Recebido!\n\nO seu pedido de " + document.getElementById('amountValue').textContent + " foi enviado para análise.\nEntraremos em contacto via WhatsApp ou Chamada.");
+    }
+
+    function copyLink() {
+      navigator.clipboard.writeText("https://baobabcredito.com");
+      alert("Link copiado! Envie para quem quiser.");
+    }
+
+    function showQR() {
+      document.getElementById('qrModal').classList.remove('hidden');
+      new QRCode(document.getElementById("qrcode"), {
+        text: "https://baobabcredito.com",
+        width: 220,
+        height: 220,
+        colorDark: "#007A3D",
+        colorLight: "#ffffff"
+      });
+    }
+
+    function hideQR() {
+      document.getElementById('qrModal').classList.add('hidden');
+      document.getElementById('qrcode').innerHTML = '';
+    }
+
+    // Inicialização
+    window.onload = () => calculate();
+  </script>
+</body>
+</html>
